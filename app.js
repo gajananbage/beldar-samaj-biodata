@@ -1,6 +1,6 @@
 // Configure these two values from your Supabase project (Project Settings > API).
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://padvszbtltsvbbhrmzvv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_hbwW1O8HC9yytSKlPuD6TA_VbVFQSFT";
 const TABLE = "biodata";
 const BUCKET = "biodata-photos";
 let sb=null, currentUser=null, currentProfile=null, allAdminRecords=[];
