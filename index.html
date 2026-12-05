@@ -1,97 +1,622 @@
+
 <!doctype html>
 <html lang="mr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#8b5e16">
+
 <title>बेलदार समाज | Online परिचय पत्र</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--gold:#9b6b18;--gold2:#d8b66d;--ink:#302719;--muted:#756b5c;--line:#eadfc9;--red:#963b32;--green:#28734d;--bg:#f6efdf}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0,#fff8e6,var(--bg) 55%,#eee3d1);font-family:"Noto Sans Devanagari",sans-serif;color:var(--ink)}
-header{padding:24px 16px;text-align:center}header h1{font:800 clamp(27px,5vw,38px) "Noto Serif Devanagari",serif;color:#80560f;margin:0}header p{margin:7px 0;color:var(--muted)}
-.wrap{max-width:1100px;margin:auto;padding:0 14px 45px}.card{background:#fff;border:1px solid #ead9b5;border-radius:19px;padding:20px;box-shadow:0 12px 35px #67440f12;margin-bottom:16px}
-h2{font-size:20px;color:var(--red);margin:0 0 14px}h3{font-size:16px;color:#80560f;margin:18px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.full{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #e3d7c2;border-radius:10px;background:#fffdf8;color:var(--ink);font:inherit;font-size:14px}
-textarea{min-height:75px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #d8b66d;border-color:var(--gold)}
-button,.btn{border:0;border-radius:999px;padding:11px 18px;background:linear-gradient(110deg,#95600e,#d2a94f);color:white;font:700 14px inherit;cursor:pointer}
-button.secondary{background:#eee9df;color:#514332}button.danger{background:#a83b32}button.ok{background:#28734d}button:disabled{opacity:.55;cursor:wait}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#eee9df;color:#514332}.tabs button.active{background:#8b5e16;color:#fff}
-.notice{padding:12px;border-radius:10px;background:#fff7df;border:1px solid #e7d5a7;margin:10px 0;font-size:13px}.error{background:#fff0ed;border-color:#e7b8b0;color:#8e2e25}.success{background:#edf8f0;border-color:#b9dfc5;color:#205b38}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee5d5;vertical-align:top}th{color:#80560f;background:#fffaf0}
-.tablewrap{overflow:auto}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#f3ead6;font-size:11px}.pending{background:#fff2d4}.approved{background:#e5f5e9;color:#21633b}.rejected{background:#fde9e7;color:#92352d}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fffaf0;border:1px solid var(--line);border-radius:12px;padding:13px}.stat b{display:block;font-size:25px;color:#80560f}
-#app{display:none}.photo{max-width:100px;max-height:120px;object-fit:cover;border:1px solid var(--line);border-radius:8px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:16px}.statgrid{grid-template-columns:1fr 1fr}th,td{padding:8px 6px}}
-</style></head>
+:root{
+--gold:#9b6b18;
+--gold2:#d8b66d;
+--ink:#302719;
+--muted:#756b5c;
+--line:#eadfc9;
+--red:#963b32;
+--green:#28734d;
+--bg:#f6efdf;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(circle at 8% 0,#fff8e6,var(--bg) 55%,#eee3d1);
+font-family:"Noto Sans Devanagari",sans-serif;
+color:var(--ink);
+}
+
+header{
+padding:24px 16px;
+text-align:center;
+}
+
+header h1{
+font:800 clamp(27px,5vw,38px) "Noto Serif Devanagari",serif;
+color:#80560f;
+margin:0;
+}
+
+header p{
+margin:7px 0;
+color:var(--muted);
+}
+
+.wrap{
+max-width:1100px;
+margin:auto;
+padding:0 14px 45px;
+}
+
+.card{
+background:#fff;
+border:1px solid #ead9b5;
+border-radius:19px;
+padding:20px;
+box-shadow:0 12px 35px #67440f12;
+margin-bottom:16px;
+}
+
+h2{
+font-size:20px;
+color:var(--red);
+margin:0 0 14px;
+}
+
+h3{
+font-size:16px;
+color:#80560f;
+margin:18px 0 10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.field{min-width:0}
+.full{grid-column:1/-1}
+
+label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin-bottom:5px;
+}
+
+input,select,textarea{
+width:100%;
+padding:11px 12px;
+border:1px solid #e3d7c2;
+border-radius:10px;
+background:#fffdf8;
+color:var(--ink);
+font:inherit;
+font-size:14px;
+}
+
+textarea{
+min-height:75px;
+resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+outline:2px solid #d8b66d;
+border-color:var(--gold);
+}
+
+button,.btn{
+border:0;
+border-radius:999px;
+padding:11px 18px;
+background:linear-gradient(110deg,#95600e,#d2a94f);
+color:white;
+font:700 14px "Noto Sans Devanagari",sans-serif;
+cursor:pointer;
+}
+
+button.secondary{
+background:#eee9df;
+color:#514332;
+}
+
+button.danger{background:#a83b32}
+button.ok{background:#28734d}
+
+button:disabled{
+opacity:.55;
+cursor:wait;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+margin-top:15px;
+}
+
+.muted{
+color:var(--muted);
+font-size:12px;
+}
+
+.hidden{display:none!important}
+
+.tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:14px;
+}
+
+.tabs button{
+background:#eee9df;
+color:#514332;
+}
+
+.tabs button.active{
+background:#8b5e16;
+color:#fff;
+}
+
+.notice{
+padding:12px;
+border-radius:10px;
+background:#fff7df;
+border:1px solid #e7d5a7;
+margin:10px 0;
+font-size:13px;
+}
+
+.error{
+background:#fff0ed;
+border-color:#e7b8b0;
+color:#8e2e25;
+}
+
+.success{
+background:#edf8f0;
+border-color:#b9dfc5;
+color:#205b38;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:13px;
+}
+
+th,td{
+text-align:left;
+padding:10px 8px;
+border-bottom:1px solid #eee5d5;
+vertical-align:top;
+}
+
+th{
+color:#80560f;
+background:#fffaf0;
+}
+
+.tablewrap{overflow:auto}
+
+.pill{
+display:inline-block;
+border-radius:20px;
+padding:3px 9px;
+background:#f3ead6;
+font-size:11px;
+}
+
+.pending{background:#fff2d4}
+.approved{background:#e5f5e9;color:#21633b}
+.rejected{background:#fde9e7;color:#92352d}
+
+.statgrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.stat{
+background:#fffaf0;
+border:1px solid var(--line);
+border-radius:12px;
+padding:13px;
+}
+
+.stat b{
+display:block;
+font-size:25px;
+color:#80560f;
+}
+
+.photo{
+max-width:100px;
+max-height:120px;
+object-fit:cover;
+border:1px solid var(--line);
+border-radius:8px;
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:11px;
+padding:20px;
+}
+
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.card{padding:16px}
+.statgrid{grid-template-columns:1fr 1fr}
+th,td{padding:8px 6px}
+}
+</style>
+</head>
+
 <body>
-<header><h1>बेलदार समाज</h1><p>Online विवाह परिचय पत्र व्यवस्थापन प्रणाली</p></header>
+
+<header>
+<h1>बेलदार समाज</h1>
+<p>Online विवाह परिचय पत्र व्यवस्थापन प्रणाली</p>
+</header>
+
 <div class="wrap">
+
 <section id="configNotice" class="card">
 <h2>सुरुवातीची सेटिंग आवश्यक</h2>
-<p>वेबसाइट सुरू करण्यासाठी <code>app.js</code> मधील Supabase Project URL आणि anon key भरा. सेटअपसाठी README.md वाचा.</p>
+<p>
+वेबसाइट सुरू करण्यासाठी <code>app.js</code> मधील
+Supabase Project URL आणि Publishable Key भरा.
+सेटअपसाठी README.md वाचा.
+</p>
 </section>
+
 <section id="auth" class="card hidden">
-<div class="tabs"><button id="loginTab" class="active" type="button">Login</button><button id="signupTab" type="button">नवीन खाते</button></div>
-<div id="loginBox"><h2>User / Admin Login</h2><div class="grid">
-<div class="field full"><label>ई-मेल</label><input id="loginEmail" type="email" autocomplete="username"></div>
-<div class="field full"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password"></div></div>
-<div class="actions"><button id="loginBtn">Login करा</button><button class="secondary" id="forgotBtn" type="button">Password Reset</button></div></div>
-<div id="signupBox" class="hidden"><h2>नवीन User खाते तयार करा</h2><div class="grid">
-<div class="field"><label>पूर्ण नाव</label><input id="signupName" maxlength="100"></div>
-<div class="field"><label>ई-मेल</label><input id="signupEmail" type="email" autocomplete="email"></div>
-<div class="field"><label>Password (किमान ८ अक्षरे)</label><input id="signupPass" type="password" minlength="8" autocomplete="new-password"></div>
-<div class="field"><label>Password पुन्हा लिहा</label><input id="signupPass2" type="password" minlength="8" autocomplete="new-password"></div>
-</div><p class="muted">खाते तयार करण्यासाठी ई-मेलची पुष्टी आवश्यक असू शकते.</p><div class="actions"><button id="signupBtn">नोंदणी करा</button></div></div>
-<div id="authMsg" class="notice hidden" role="status"></div>
-</section>
-<section id="app" class="hidden">
-<div class="card">
-<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 id="welcome" style="margin-bottom:3px">Dashboard</h2><span class="muted" id="roleLabel"></span></div><button id="logoutBtn" class="secondary">Logout</button></div>
+
+<div class="tabs">
+<button id="loginTab" class="active" type="button">Login</button>
+<button id="signupTab" type="button">नवीन खाते</button>
 </div>
-<div id="userArea" class="hidden">
-<div class="card"><h2>माझे परिचय पत्र</h2><div id="userRecords" class="tablewrap"></div></div>
-<div class="card"><h2 id="formTitle">नवीन परिचय पत्र</h2><form id="bioForm">
-<input type="hidden" id="recordId">
+
+<div id="loginBox">
+
+<h2>User / Admin Login</h2>
+
 <div class="grid">
-<div class="field"><label>ची. / कु.</label><select id="title" required><option value="">निवडा</option><option>ची.</option><option>कु.</option></select></div>
-<div class="field"><label>पूर्ण नाव</label><input id="name" maxlength="100" required></div>
-<div class="field"><label>जन्म तारीख (१८ वर्षे किंवा अधिक)</label><input id="dob" type="date" required></div>
-<div class="field"><label>जन्म वेळ</label><input id="time" type="time"></div>
-<div class="field"><label>जन्म ठिकाण</label><input id="birthplace" maxlength="100"></div>
-<div class="field"><label>वर्ण (ऐच्छिक)</label><select id="varna"><option value="">निवडा</option><option>गौर</option><option>सावळा</option><option>मध्यम</option></select></div>
-<div class="field"><label>शिक्षण</label><input id="education" maxlength="120" required></div>
-<div class="field"><label>उंची</label><input id="height" maxlength="40" required></div>
-<div class="field full"><label>व्यवसाय</label><input id="occupation" maxlength="120"></div>
-<div class="field full"><label>अपेक्षा</label><textarea id="expectations" maxlength="700" required></textarea></div>
-<div class="field"><label>वडिलांचे नाव</label><input id="father" maxlength="100" required></div>
-<div class="field"><label>वडिलांचा व्यवसाय</label><input id="father_occupation" maxlength="120"></div>
-<div class="field full"><label>संपूर्ण पत्ता</label><textarea id="address" maxlength="300" required></textarea></div>
-<div class="field"><label>शेती</label><input id="farming" maxlength="80"></div>
-<div class="field"><label>भाऊ</label><input id="brothers" maxlength="80"></div>
-<div class="field"><label>बहिणी</label><input id="sisters" maxlength="80"></div>
-<div class="field"><label>मामाचे नाव</label><input id="mama" maxlength="100"></div>
-<div class="field"><label>संपर्क व्यक्ती</label><input id="contact_person" maxlength="100"></div>
-<div class="field"><label>मोबाईल (१० अंक)</label><input id="contact" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div>
-<div class="field full"><label>फोटो (JPG/PNG/WebP, कमाल 5 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><span class="muted">नवीन फोटो निवडल्यास जुना फोटो बदलला जाईल.</span></div>
-<div class="field full"><label><input id="adultConsent" type="checkbox" style="width:auto" required> मी १८ वर्षे किंवा अधिक वयाचा/वयाची आहे आणि ही माहिती विवाह परिचयासाठी देण्यास संमती देतो/देते.</label></div>
-</div><div class="actions"><button id="saveBtn" type="submit">माहिती जतन करा</button><button id="cancelEdit" class="secondary hidden" type="button">Edit रद्द करा</button></div></form><div id="userMsg" class="notice hidden" role="status"></div></div>
+
+<div class="field full">
+<label>ई-मेल</label>
+<input id="loginEmail" type="email" autocomplete="username">
 </div>
-<div id="adminArea" class="hidden">
-<div class="card"><h2>Admin Dashboard</h2><div class="statgrid"><div class="stat">एकूण अर्ज<b id="totalCount">0</b></div><div class="stat">प्रलंबित<b id="pendingCount">0</b></div><div class="stat">मंजूर<b id="approvedCount">0</b></div></div></div>
-<div class="card"><h2>सर्व परिचय पत्रे</h2><div class="grid">
-<div class="field"><label>नाव / गाव / शिक्षण शोधा</label><input id="searchBox" placeholder="Search..."></div>
-<div class="field"><label>स्थिती</label><select id="statusFilter"><option value="">सर्व</option><option value="pending">प्रलंबित</option><option value="approved">मंजूर</option><option value="rejected">नामंजूर</option></select></div>
-</div><div class="actions"><button id="csvBtn" class="ok" type="button">CSV Export</button><button id="refreshBtn" class="secondary" type="button">Refresh</button></div><div id="adminRecords" class="tablewrap" style="margin-top:14px"></div></div>
-<div class="card"><h2>Admin सुरक्षा</h2><p class="muted">Admin भूमिका फक्त Supabase Dashboard मधून अधिकृतपणे द्यावी. या पेजवरून कोणीही स्वतःला Admin करू शकत नाही.</p></div>
+
+<div class="field full">
+<label>Password</label>
+<input id="loginPass" type="password" autocomplete="current-password">
 </div>
+
+</div>
+
+<div class="actions">
+<button id="loginBtn" type="button">Login करा</button>
+<button class="secondary" id="forgotBtn" type="button">Password Reset</button>
+</div>
+
+</div>
+
+<div id="signupBox" class="hidden">
+
+<h2>नवीन User खाते तयार करा</h2>
+
+<div class="grid">
+
+<div class="field">
+<label>पूर्ण नाव</label>
+<input id="signupName" maxlength="100">
+</div>
+
+<div class="field">
+<label>ई-मेल</label>
+<input id="signupEmail" type="email" autocomplete="email">
+</div>
+
+<div class="field">
+<label>Password (किमान ८ अक्षरे)</label>
+<input id="signupPass" type="password" minlength="8" autocomplete="new-password">
+</div>
+
+<div class="field">
+<label>Password पुन्हा लिहा</label>
+<input id="signupPass2" type="password" minlength="8" autocomplete="new-password">
+</div>
+
+</div>
+
+<p class="muted">
+खाते तयार करण्यासाठी ई-मेलची पुष्टी आवश्यक असू शकते.
+</p>
+
+<div class="actions">
+<button id="signupBtn" type="button">नोंदणी करा</button>
+</div>
+
+</div>
+
+<div id="authMsg" class="notice hidden" role="status"></div>
+
 </section>
+
+<section id="app" class="hidden">
+
+<div class="card">
+
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+
+<div>
+<h2 id="welcome" style="margin-bottom:3px">Dashboard</h2>
+<span class="muted" id="roleLabel"></span>
+</div>
+
+<button id="logoutBtn" class="secondary" type="button">Logout</button>
+
+</div>
+
+</div>
+
+<div id="userArea" class="hidden">
+
+<div class="card">
+<h2>माझे परिचय पत्र</h2>
+<div id="userRecords" class="tablewrap"></div>
+</div>
+
+<div class="card">
+
+<h2 id="formTitle">नवीन परिचय पत्र</h2>
+
+<form id="bioForm">
+
+<input type="hidden" id="recordId">
+
+<div class="grid">
+
+<div class="field">
+<label>ची. / कु.</label>
+<select id="title" required>
+<option value="">निवडा</option>
+<option>ची.</option>
+<option>कु.</option>
+</select>
+</div>
+
+<div class="field">
+<label>पूर्ण नाव</label>
+<input id="name" maxlength="100" required>
+</div>
+
+<div class="field">
+<label>जन्म तारीख (१८ वर्षे किंवा अधिक)</label>
+<input id="dob" type="date" required>
+</div>
+
+<div class="field">
+<label>जन्म वेळ</label>
+<input id="time" type="time">
+</div>
+
+<div class="field">
+<label>जन्म ठिकाण</label>
+<input id="birthplace" maxlength="100">
+</div>
+
+<div class="field">
+<label>वर्ण (ऐच्छिक)</label>
+<select id="varna">
+<option value="">निवडा</option>
+<option>गौर</option>
+<option>सावळा</option>
+<option>मध्यम</option>
+</select>
+</div>
+
+<div class="field">
+<label>शिक्षण</label>
+<input id="education" maxlength="120" required>
+</div>
+
+<div class="field">
+<label>उंची</label>
+<input id="height" maxlength="40" required>
+</div>
+
+<div class="field full">
+<label>व्यवसाय</label>
+<input id="occupation" maxlength="120">
+</div>
+
+<div class="field full">
+<label>अपेक्षा</label>
+<textarea id="expectations" maxlength="700" required></textarea>
+</div>
+
+<div class="field">
+<label>वडिलांचे नाव</label>
+<input id="father" maxlength="100" required>
+</div>
+
+<div class="field">
+<label>वडिलांचा व्यवसाय</label>
+<input id="father_occupation" maxlength="120">
+</div>
+
+<div class="field full">
+<label>संपूर्ण पत्ता</label>
+<textarea id="address" maxlength="300" required></textarea>
+</div>
+
+<div class="field">
+<label>शेती</label>
+<input id="farming" maxlength="80">
+</div>
+
+<div class="field">
+<label>भाऊ</label>
+<input id="brothers" maxlength="80">
+</div>
+
+<div class="field">
+<label>बहिणी</label>
+<input id="sisters" maxlength="80">
+</div>
+
+<div class="field">
+<label>मामाचे नाव</label>
+<input id="mama" maxlength="100">
+</div>
+
+<div class="field">
+<label>संपर्क व्यक्ती</label>
+<input id="contact_person" maxlength="100">
+</div>
+
+<div class="field">
+<label>मोबाईल (१० अंक)</label>
+<input id="contact" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+</div>
+
+<div class="field full">
+<label>फोटो (JPG/PNG/WebP, कमाल 5 MB)</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<span class="muted">नवीन फोटो निवडल्यास जुना फोटो बदलला जाईल.</span>
+</div>
+
+<div class="field full">
+<label>
+<input id="adultConsent" type="checkbox" style="width:auto" required>
+मी १८ वर्षे किंवा अधिक वयाचा/वयाची आहे आणि ही माहिती विवाह परिचयासाठी देण्यास संमती देतो/देते.
+</label>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button id="saveBtn" type="submit">माहिती जतन करा</button>
+
+<button id="cancelEdit" class="secondary hidden" type="button">
+Edit रद्द करा
+</button>
+
+</div>
+
+</form>
+
+<div id="userMsg" class="notice hidden" role="status"></div>
+
+</div>
+
+</div>
+
+<div id="adminArea" class="hidden">
+
+<div class="card">
+
+<h2>Admin Dashboard</h2>
+
+<div class="statgrid">
+
+<div class="stat">
+एकूण अर्ज
+<b id="totalCount">0</b>
+</div>
+
+<div class="stat">
+प्रलंबित
+<b id="pendingCount">0</b>
+</div>
+
+<div class="stat">
+मंजूर
+<b id="approvedCount">0</b>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>सर्व परिचय पत्रे</h2>
+
+<div class="grid">
+
+<div class="field">
+<label>नाव / गाव / शिक्षण शोधा</label>
+<input id="searchBox" placeholder="Search...">
+</div>
+
+<div class="field">
+<label>स्थिती</label>
+<select id="statusFilter">
+<option value="">सर्व</option>
+<option value="pending">प्रलंबित</option>
+<option value="approved">मंजूर</option>
+<option value="rejected">नामंजूर</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button id="csvBtn" class="ok" type="button">CSV Export</button>
+
+<button id="refreshBtn" class="secondary" type="button">Refresh</button>
+
+</div>
+
+<div id="adminRecords" class="tablewrap" style="margin-top:14px"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Admin सुरक्षा</h2>
+
+<p class="muted">
+Admin भूमिका फक्त Supabase Dashboard मधून अधिकृतपणे द्यावी.
+या पेजवरून कोणीही स्वतःला Admin करू शकत नाही.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
 <div id="globalMsg" class="notice hidden" role="status"></div>
-</div><footer>बेलदार समाज • तुमची वैयक्तिक माहिती सुरक्षितपणे हाताळा. अनावश्यक वैयक्तिक माहिती शेअर करू नका.</footer>
+
+</div>
+
+<footer>
+बेलदार समाज • तुमची वैयक्तिक माहिती सुरक्षितपणे हाताळा.
+अनावश्यक वैयक्तिक माहिती शेअर करू नका.
+</footer>
+
 <script src="./app.js"></script>
-</body></html>
+
+</body>
+</html>
