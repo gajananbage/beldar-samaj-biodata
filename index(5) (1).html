@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9b6b18">
+<title>बेलदार समाज | परिचय पत्र</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--gold:#a87516;--gold2:#d6ad55;--ink:#302719;--muted:#756b5c;--cream:#fffaf0;--line:#eadfc9;--red:#9f332d;--green:#28734d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,#fff7df 0,#f6edda 45%,#eee3ce 100%);color:var(--ink);font-family:"Noto Sans Devanagari",sans-serif;padding:18px 12px 45px}
+.shell{max-width:1080px;margin:auto}.top{text-align:center;margin:4px auto 20px}.logo{width:62px;height:62px;margin:auto auto 9px;border-radius:20px;background:linear-gradient(145deg,#f8e7b5,#fff);border:2px solid var(--gold2);display:grid;place-items:center;color:var(--gold);font-size:28px;box-shadow:0 8px 22px #9b6b1822}.top h1{font:800 clamp(26px,5vw,38px) "Noto Serif Devanagari",serif;margin:0;color:#80560f}.top p{color:var(--muted);margin:6px 0 0}
+.panel{max-width:940px;margin:0 auto 18px;background:#fff;border:1px solid #ead9b5;border-radius:22px;box-shadow:0 14px 40px #67440f14;overflow:hidden}.panel-head{padding:18px 22px;background:linear-gradient(120deg,#fff8e7,#fff);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel-head h2{margin:0;font-size:20px;color:var(--red)}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.content{padding:20px 22px}.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{flex:0 0 auto}
+form{padding:20px 22px 24px}.section-title{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:#8b6017;font-weight:800}.section-title:after{content:"";height:1px;background:var(--line);flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field{min-width:0;margin-bottom:12px}.field.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:700;margin:0 0 6px;color:#514332}.req:after{content:" *";color:#c0392b}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #e8dcc5;border-radius:11px;background:#fffdf8;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #d6ad552b}textarea{resize:vertical;min-height:74px}.hint{font-size:11px;color:#8b8172;margin-top:5px}
+.btn{border:0;border-radius:999px;padding:11px 18px;font:700 14px "Noto Sans Devanagari",sans-serif;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.primary{background:linear-gradient(110deg,#9c6812,#d2a94f);color:white}.light{background:#f2eee6;color:#544735}.danger{background:#a83b32;color:white}.green{background:#28734d;color:white}.dark{background:#272727;color:white}.actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:20px}
+.notice{padding:12px 14px;border-radius:12px;background:#edf8f0;border:1px solid #b9dfc5;color:#205b38;margin:12px 0}.error{background:#fff0ee;border-color:#edc0ba;color:#8d2c24}.muted{color:var(--muted);font-size:13px}.auth-box{max-width:480px;margin:auto}.auth-box form{padding:0}.photo-area{display:flex;align-items:center;gap:14px;padding:12px;background:#fffaf0;border:1px dashed #d6bd8d;border-radius:14px}.photo-preview{width:76px;height:96px;flex:none;border:2px solid var(--gold2);border-radius:9px;overflow:hidden;background:#f7edda;display:grid;place-items:center;color:#a87516;font-size:25px}.photo-preview img{width:100%;height:100%;object-fit:cover}.photo-area .grow{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fffaf0;border:1px solid var(--line);padding:14px;border-radius:14px}.stat b{font-size:25px;color:#80560f;display:block}.stat span{font-size:12px;color:var(--muted)}.table-wrap{overflow:auto}table.list{width:100%;border-collapse:collapse;min-width:650px}table.list th,table.list td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}table.list th{background:#fff8e7;color:#795412}table.list td .btn{padding:7px 11px;font-size:12px}.search{max-width:360px}
+#output{width:794px;min-height:1123px;padding:52px;background:#fff;position:fixed;left:-12000px;top:0;color:#302719;font-family:"Noto Serif Devanagari",serif;z-index:-1}
+#output.preview-open{position:fixed;inset:0;left:0;top:0;width:100%;height:100%;min-height:0;padding:68px 12px 24px;overflow:auto;background:#f2eadb;z-index:9999;display:block}
+.preview-toolbar{position:fixed;z-index:10000;top:0;left:0;right:0;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:10px;background:#fffaf0;border-bottom:1px solid #eadfc9;box-shadow:0 2px 10px #0001}
+#output.preview-open #paper{width:794px;margin:0 auto}
+@media(max-width:650px){#output.preview-open{padding:72px 8px 20px}#output.preview-open #paper{width:100%;min-height:0;padding:20px 16px}#output.preview-open .paper-grid{grid-template-columns:minmax(0,1fr) 115px;gap:10px}#output.preview-open .photo-frame{width:110px;height:145px}#output.preview-open .info-table{font-size:11px}#output.preview-open .paper-head h2{font-size:24px}}
+.paper{min-height:1019px;border:7px double #b8860b;padding:40px 42px;position:relative;background:linear-gradient(145deg,#fffefa,#fff)}.paper.modern{border:3px solid #292929;border-left:13px solid #292929;font-family:"Noto Sans Devanagari",sans-serif}.paper-head{text-align:center;margin:8px 0 28px}.paper-head .small{font-size:14px;color:#92702d}.paper-head h2{display:inline-block;font-size:30px;color:#a87516;border-bottom:3px double #c49a42;padding:0 22px 9px;margin:7px 0 0}.modern .paper-head h2{color:#222;border-color:#555}.paper-grid{display:grid;grid-template-columns:1fr 185px;gap:24px;align-items:start}.photo-frame{width:180px;height:235px;border:4px solid #c49a42;border-radius:10px;overflow:hidden;background:#f6f2e9}.modern .photo-frame{border:2px solid #333;border-radius:4px}.photo-frame img{width:100%;height:100%;object-fit:cover}.person-name{font-size:22px;font-weight:800;text-align:center;margin-top:8px}.info-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}.info-table td{padding:6px 4px;vertical-align:top;border-bottom:1px solid #eee7d9;overflow-wrap:anywhere}.info-table td:first-child{width:38%;font-weight:700;color:#77531a}.modern .info-table td:first-child{color:#333}.block-title{font-size:19px;color:#a87516;border-bottom:1px solid #d8c18f;padding:8px 0;margin:26px 0 10px}.modern .block-title{color:#222;border-color:#bbb}.expect{background:#fff9e9;border-left:5px solid #c49a42;padding:13px 15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.modern .expect{background:#f4f4f4;border-color:#333}.contact{text-align:center;font-size:17px;line-height:1.8;margin-top:8px}.paper-foot{text-align:center;color:#8b8172;font-size:11px;margin-top:32px;border-top:1px dashed #d6c9ae;padding-top:12px}
+@media(max-width:650px){body{padding:10px 7px 28px}.panel{border-radius:16px}.content,form{padding:16px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:1fr}.btn{padding:10px 14px}.paper{padding:25px}.paper-grid{grid-template-columns:1fr}.photo-frame{margin:auto}.paper-grid>div:last-child{grid-row:1}.info-table{font-size:13px}}
+@media print{.preview-toolbar{display:none!important}body{padding:0;background:white}body>*{display:none!important}#output{display:block!important;position:static!important;left:auto!important;top:auto!important;width:210mm;min-height:297mm;padding:10mm;margin:0;z-index:auto}.paper{min-height:277mm;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="logo">॥</div><h1>बेलदार समाज</h1><p>सुंदर, सुबक आणि आकर्षक विवाह परिचय पत्र</p></header>
+
+<section class="panel" id="authPanel">
+ <div class="panel-head"><div><h2 id="authTitle">सदस्य लॉगिन</h2><p>आपल्या खात्यात प्रवेश करा किंवा नवीन खाते तयार करा.</p></div></div>
+ <div class="content auth-box">
+  <div id="authMessage" class="notice hidden"></div>
+  <form id="authForm">
+   <div class="field"><label class="req" for="authEmail">ईमेल</label><input id="authEmail" type="email" required autocomplete="email" placeholder="name@example.com"></div>
+   <div class="field"><label class="req" for="authPassword">पासवर्ड</label><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="किमान 8 अक्षरे"></div>
+   <div class="actions"><button class="btn primary" id="authSubmit" type="submit">लॉगिन करा</button><button class="btn light" id="toggleAuth" type="button">नवीन खाते तयार करा</button></div>
+  </form>
+  <p class="hint">नवीन नोंदणी केल्यानंतर ईमेल पडताळणी आवश्यक असू शकते. पासवर्ड किमान 8 अक्षरांचा ठेवा.</p>
+  <p class="hint">पासवर्ड विसरलात? लॉगिन केल्यानंतर ईमेलवरून पासवर्ड रीसेट सुविधा जोडण्यासाठी Supabase Auth वापरता येईल.</p>
+ </div>
+</section>
+
+<section class="panel hidden" id="appPanel">
+ <div class="panel-head">
+  <div><h2 id="welcomeTitle">सदस्य डॅशबोर्ड</h2><p id="userEmailLabel"></p></div>
+  <div class="nav"><button class="btn light" id="myBiodataBtn">माझे बायोडाटा</button><button class="btn light hidden" id="adminNavBtn">Admin Panel</button><button class="btn danger" id="logoutBtn">Logout</button></div>
+ </div>
+ <div class="content">
+  <div id="appMessage" class="notice hidden"></div>
+  <div id="userHome">
+   <div class="stats">
+    <div class="stat"><b id="myCount">0</b><span>माझे बायोडाटा</span></div>
+    <div class="stat"><b>PDF</b><span>डाउनलोड सुविधा</span></div>
+    <div class="stat"><b>24×7</b><span>ऑनलाइन प्रवेश</span></div>
+   </div>
+   <div class="actions"><button class="btn primary" id="newBioBtn">＋ नवीन परिचय पत्र तयार करा</button></div>
+  </div>
+  <div id="bioEditor" class="hidden">
+   <div class="panel-head" style="padding:0 0 14px;background:none;border:0"><div><h2 id="editorTitle">नवीन परिचय पत्र</h2><p>माहिती भरून सेव्ह करा. तुमचा बायोडाटा तुमच्या खात्याशी जोडला जाईल.</p></div></div>
+   <form id="bioForm">
+    <input type="hidden" id="bioId">
+    <div class="section-title">वैयक्तिक माहिती</div>
+    <div class="grid">
+     <div class="field"><label class="req" for="title">ची. / कु.</label><select id="title" required><option value="">निवडा</option><option value="ची.">ची. (वर)</option><option value="कु.">कु. (वधू)</option></select></div>
+     <div class="field"><label class="req" for="name">पूर्ण नाव</label><input id="name" required maxlength="100" placeholder="पूर्ण नाव लिहा"></div>
+     <div class="field full"><div class="photo-area"><div class="photo-preview" id="photoPreview">📷</div><div class="grow"><label for="photo">पासपोर्ट साइज फोटो</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="hint">JPG / PNG / WEBP, कमाल 5 MB. फोटो Supabase Storage मध्ये सेव्ह होईल.</div></div></div></div>
+     <div class="field"><label class="req" for="dob">जन्म तारीख</label><input id="dob" type="date" required></div>
+     <div class="field"><label for="time">जन्म वेळ</label><input id="time" type="time"></div>
+     <div class="field"><label for="birthplace">जन्म ठिकाण</label><input id="birthplace" placeholder="गाव / शहर"></div>
+     <div class="field"><label class="req" for="varna">वर्ण</label><select id="varna" required><option value="">निवडा</option><option>गौर</option><option>सावळा</option><option>मध्यम</option></select></div>
+     <div class="field"><label class="req" for="education">शिक्षण</label><input id="education" required placeholder="उदा. B.A., M.A."></div>
+     <div class="field"><label class="req" for="height">उंची</label><input id="height" required placeholder="उदा. 5 फूट 8 इंच"></div>
+     <div class="field full"><label for="occupation">व्यवसाय</label><input id="occupation" placeholder="व्यवसाय / नोकरी"></div>
+     <div class="field full"><label class="req" for="expectations">अपेक्षा</label><textarea id="expectations" required placeholder="अपेक्षित जोडीदाराबद्दल माहिती"></textarea></div>
+    </div>
+    <div class="section-title">कुटुंबाची माहिती</div>
+    <div class="grid">
+     <div class="field"><label class="req" for="father">वडिलांचे नाव</label><input id="father" required></div>
+     <div class="field"><label for="father_occupation">वडिलांचा व्यवसाय</label><input id="father_occupation"></div>
+     <div class="field full"><label class="req" for="address">संपूर्ण पत्ता</label><textarea id="address" required placeholder="घर क्रमांक, गाव, तालुका, जिल्हा"></textarea></div>
+     <div class="field"><label for="farming">शेती</label><input id="farming" placeholder="उदा. 3 एकर"></div>
+     <div class="field"><label for="brothers">भाऊ</label><input id="brothers" placeholder="उदा. 1 (विवाहित)"></div>
+     <div class="field"><label for="sisters">बहिणी</label><input id="sisters" placeholder="उदा. 1 (अविवाहित)"></div>
+     <div class="field"><label for="mama">मामाचे नाव</label><input id="mama"></div>
+    </div>
+    <div class="section-title">संपर्क माहिती</div>
+    <div class="grid">
+     <div class="field"><label for="contact_person">संपर्क व्यक्ती</label><input id="contact_person" placeholder="रिकामे ठेवल्यास अर्जदार स्वतः"></div>
+     <div class="field"><label class="req" for="contact">मोबाईल क्रमांक</label><input id="contact" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकी मोबाईल क्रमांक"></div>
+    </div>
+    <div class="actions"><button class="btn primary" type="submit" id="saveBioBtn">बायोडाटा सेव्ह करा</button><button class="btn light" type="button" id="cancelEditBtn">रद्द करा</button></div>
+   </form>
+  </div>
+  <div id="myList" class="hidden">
+   <div class="row"><h2>माझे बायोडाटा</h2><button class="btn primary" id="listNewBtn">＋ नवीन बायोडाटा</button></div>
+   <div class="table-wrap"><table class="list"><thead><tr><th>नाव</th><th>जन्म तारीख</th><th>तयार तारीख</th><th>कृती</th></tr></thead><tbody id="myRows"></tbody></table></div>
+   <p class="muted" id="myEmpty">अजून बायोडाटा सेव्ह केलेला नाही.</p>
+  </div>
+  <div id="adminPanel" class="hidden">
+   <h2>Admin Dashboard</h2>
+   <div class="stats"><div class="stat"><b id="adminTotal">0</b><span>एकूण बायोडाटा</span></div><div class="stat"><b id="adminUsers">0</b><span>नोंदणीकृत सदस्य</span></div><div class="stat"><b id="adminToday">0</b><span>आजचे बायोडाटा</span></div></div>
+   <div class="row" style="margin:16px 0"><input class="search" id="adminSearch" placeholder="नाव / मोबाईल / गाव शोधा"><button class="btn light" id="refreshAdminBtn">रिफ्रेश</button></div>
+   <div class="table-wrap"><table class="list"><thead><tr><th>नाव</th><th>मोबाईल</th><th>शिक्षण</th><th>गाव / जन्मठिकाण</th><th>कृती</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+   <p class="muted" id="adminEmpty">बायोडाटा उपलब्ध नाही.</p>
+   <p class="hint">Admin ला सर्व बायोडाटा दिसतात. खाते/भूमिका बदलण्यासाठी SQL मधील Admin सूचना वापरा.</p>
+  </div>
+ </div>
+</section>
+</div>
+
+<section id="output" aria-hidden="true"><div class="preview-toolbar"><button class="btn primary" id="previewJpeg" type="button">JPEG डाउनलोड</button><button class="btn primary" id="previewPdf" type="button">PDF डाउनलोड</button><button class="btn light" id="previewPrint" type="button">Print</button><button class="btn danger" id="previewClose" type="button">बंद करा</button></div><div class="paper" id="paper">
+ <div class="paper-head"><div class="small">॥ श्री गणेशाय नमः ॥</div><h2>परिचय पत्र</h2></div>
+ <div class="paper-grid"><div><table class="info-table">
+ <tr><td>नाव</td><td id="o_name"></td></tr><tr><td>जन्म तारीख</td><td id="o_dob"></td></tr><tr><td>जन्म वेळ</td><td id="o_time"></td></tr><tr><td>जन्म ठिकाण</td><td id="o_birthplace"></td></tr><tr><td>वर्ण</td><td id="o_varna"></td></tr><tr><td>शिक्षण</td><td id="o_education"></td></tr><tr><td>उंची</td><td id="o_height"></td></tr><tr><td>व्यवसाय</td><td id="o_occupation"></td></tr>
+ </table></div><div><div class="photo-frame"><img id="o_photo" alt="अर्जदाराचा फोटो"></div><div class="person-name" id="o_shortname"></div></div></div>
+ <h3 class="block-title">अपेक्षा</h3><div class="expect" id="o_expectations"></div>
+ <h3 class="block-title">कुटुंबाची माहिती</h3><table class="info-table"><tr><td>वडिलांचे नाव</td><td id="o_father"></td></tr><tr><td>पत्ता</td><td id="o_address"></td></tr><tr><td>वडिलांचा व्यवसाय</td><td id="o_father_occupation"></td></tr><tr><td>शेती</td><td id="o_farming"></td></tr><tr><td>भाऊ</td><td id="o_brothers"></td></tr><tr><td>बहिणी</td><td id="o_sisters"></td></tr><tr><td>मामाचे नाव</td><td id="o_mama"></td></tr></table>
+ <h3 class="block-title">संपर्क</h3><div class="contact"><div><b>संपर्क व्यक्ती:</b> <span id="o_contact_person"></span></div><div><b>मोबाईल:</b> <span id="o_contact"></span></div></div>
+ <div class="paper-foot">बेलदार समाज • अधिक माहितीसाठी वरील संपर्क क्रमांकावर संपर्क साधा</div>
+</div></section>
+
+<script>
+(() => {
+'use strict';
+// Supabase Dashboard -> Project Settings -> API मधील Project URL आणि anon/public key येथे भरा.
+const SUPABASE_URL = 'https://wmxafjipzijcefggcmva.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_DjNUSoOQpyaiVaRG6nqjRQ_6VVdZhjZ';
+const STORAGE_BUCKET = 'biodata-photos';
+
+const $ = id => document.getElementById(id);
+const configReady = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');
+const sb = configReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let currentUser = null, currentProfile = null, isSignup = false, photoFile = null, photoUrl = '', photoPath = '', currentRecords = [], selectedTemplate = 'traditional', ready = false;
+
+const fields = ['title','name','dob','time','birthplace','varna','education','height','occupation','expectations','father','father_occupation','address','farming','brothers','sisters','mama','contact_person','contact'];
+const get = id => ($(id).value || '').trim();
+const setMessage = (id, msg, error=false) => { const el=$(id); el.textContent=msg; el.classList.remove('hidden','error'); if(error) el.classList.add('error'); };
+const hideMessage = id => $(id).classList.add('hidden');
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateFmt = s => { if(!s) return '—'; const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; };
+const timeFmt = s => { if(!s) return '—'; const [h,m]=s.split(':'); let n=Number(h), ap=n>=12?'PM':'AM'; n=n%12||12; return `${String(n).padStart(2,'0')}:${m} ${ap}`; };
+const safe = v => v || '—';
+
+function showAuth() { $('authPanel').classList.remove('hidden'); $('appPanel').classList.add('hidden'); }
+function showApp() { $('authPanel').classList.add('hidden'); $('appPanel').classList.remove('hidden'); }
+function showSection(section) {
+ ['userHome','bioEditor','myList','adminPanel'].forEach(id => $(id).classList.toggle('hidden', id!==section));
+}
+function clearForm() {
+ $('bioForm').reset(); $('bioId').value=''; photoFile=null; photoUrl=''; photoPath='';
+ $('photoPreview').textContent='📷'; $('editorTitle').textContent='नवीन परिचय पत्र'; $('saveBioBtn').textContent='बायोडाटा सेव्ह करा';
+}
+function collectData() {
+ const data={};
+ fields.forEach(k=>data[k]=get(k));
+ return data;
+}
+async function fillForm(record) {
+ clearForm();
+ fields.forEach(k=>{ if($(k)) $(k).value=record[k] ?? ''; });
+ $('bioId').value=record.id || '';
+ photoUrl=''; photoPath=record.photo_path || '';
+ if(photoPath) {
+  const {data,error}=await sb.storage.from(STORAGE_BUCKET).createSignedUrl(photoPath,3600);
+  if(!error && data?.signedUrl) { photoUrl=data.signedUrl; $('photoPreview').innerHTML=`<img src="${escapeHtml(photoUrl)}" alt="फोटो">`; }
+ }
+ $('editorTitle').textContent='बायोडाटा संपादित करा'; $('saveBioBtn').textContent='बदल सेव्ह करा';
+ showSection('bioEditor');
+}
+async function uploadPhoto() {
+ if(!photoFile) return {url:photoUrl || null, path:photoPath || null};
+ if(photoFile.size > 5*1024*1024) throw new Error('फोटो 5 MB पेक्षा मोठा असू नये.');
+ if(!['image/jpeg','image/png','image/webp'].includes(photoFile.type)) throw new Error('फक्त JPG, PNG किंवा WEBP फोटो स्वीकारला जाईल.');
+ const ext=photoFile.type==='image/png'?'png':photoFile.type==='image/webp'?'webp':'jpg';
+ const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+ const {error}=await sb.storage.from(STORAGE_BUCKET).upload(path,photoFile,{upsert:false,contentType:photoFile.type});
+ if(error) throw error;
+ const {data}=sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+ return {url:null,path};
+}
+async function saveBio(e) {
+ e.preventDefault();
+ if(!$('bioForm').reportValidity()) return;
+ $('saveBioBtn').disabled=true;
+ try {
+  const photo=await uploadPhoto();
+  const payload={...collectData(),photo_url:null,photo_path:photo.path};
+  const id=$('bioId').value;
+  let result;
+  if(id) result=await sb.from('biodata').update(payload).eq('id',id).select().single();
+  else result=await sb.from('biodata').insert({...payload,user_id:currentUser.id}).select().single();
+  if(result.error) throw result.error;
+  if(id && photoFile && photoPath && photoPath!==photo.path) await sb.storage.from(STORAGE_BUCKET).remove([photoPath]);
+  clearForm(); setMessage('appMessage','बायोडाटा यशस्वीरीत्या सेव्ह झाला.'); showSection('userHome'); await loadMyRecords();
+ } catch(err) { setMessage('appMessage',err.message || 'सेव्ह करताना त्रुटी आली.',true); }
+ finally { $('saveBioBtn').disabled=false; }
+}
+async function loadMyRecords() {
+ const {data,error}=await sb.from('biodata').select('*').order('created_at',{ascending:false});
+ if(error) throw error;
+ currentRecords=data||[]; $('myCount').textContent=currentRecords.length;
+ $('myRows').innerHTML=currentRecords.map(r=>`<tr><td>${escapeHtml((r.title||'')+' '+(r.name||''))}</td><td>${escapeHtml(dateFmt(r.dob))}</td><td>${escapeHtml(new Date(r.created_at).toLocaleDateString('mr-IN'))}</td><td><button class="btn light" data-view="${r.id}">पाहा</button> <button class="btn light" data-edit="${r.id}">Edit</button> <button class="btn danger" data-delete="${r.id}">Delete</button></td></tr>`).join('');
+ $('myEmpty').classList.toggle('hidden',currentRecords.length>0);
+}
+async function fillOutput(r) {
+ const vals={name:(r.title||'')+' '+(r.name||''),dob:dateFmt(r.dob),time:timeFmt(r.time),birthplace:safe(r.birthplace),varna:safe(r.varna),education:safe(r.education),height:safe(r.height),occupation:safe(r.occupation),expectations:safe(r.expectations),father:safe(r.father),address:safe(r.address),father_occupation:safe(r.father_occupation),farming:safe(r.farming),brothers:safe(r.brothers),sisters:safe(r.sisters),mama:safe(r.mama),contact_person:r.contact_person||'स्वतः',contact:safe(r.contact)};
+ Object.entries(vals).forEach(([k,v])=>{ $('o_'+k).textContent=v; });
+ $('o_shortname').textContent=vals.name;
+ $('o_photo').removeAttribute('src');
+ if(r.photo_path) {
+  const {data,error}=await sb.storage.from(STORAGE_BUCKET).createSignedUrl(r.photo_path,3600);
+  if(!error && data?.signedUrl) { const img=$('o_photo'); img.crossOrigin='anonymous'; img.src=data.signedUrl; try { await img.decode(); } catch (_) {} }
+ }
+ $('paper').classList.toggle('modern',selectedTemplate==='modern');
+ ready=true;
+}
+async function openPreview(record) {
+ await fillOutput(record);
+ $('output').classList.add('preview-open');
+ $('output').setAttribute('aria-hidden','false');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+function closePreview() {
+ $('output').classList.remove('preview-open');
+ $('output').setAttribute('aria-hidden','true');
+}
+async function deleteRecord(id) {
+ if(!confirm('हा बायोडाटा कायमचा डिलीट करायचा आहे का?')) return;
+ const r=currentRecords.find(x=>x.id===id);
+ const {error}=await sb.from('biodata').delete().eq('id',id);
+ if(error){setMessage('appMessage',error.message,true);return;}
+ if(r?.photo_path) await sb.storage.from(STORAGE_BUCKET).remove([r.photo_path]);
+ setMessage('appMessage','बायोडाटा डिलीट केला.'); await loadMyRecords();
+}
+async function canvasFor() {
+ if(!ready) throw new Error('आधी बायोडाटा उघडा.');
+ await document.fonts.ready;
+ const img=$('o_photo');
+ if(img.complete && img.naturalWidth===0) img.removeAttribute('src');
+ const canvas=await html2canvas($('paper'),{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:0});
+ return canvas;
+}
+const baseName=n=>(n||'parichay-patra').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-');
+function saveBlob(blob, filename) {
+ const url=URL.createObjectURL(blob); const a=document.createElement('a');
+ a.href=url; a.download=filename; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+async function downloadJpeg(name) {
+ try { const c=await canvasFor(); const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.96)); if(!blob) throw new Error('JPEG तयार करता आले नाही.'); saveBlob(blob,baseName(name)+'.jpg'); }
+ catch(e){setMessage('appMessage','JPEG डाउनलोड अयशस्वी: '+(e.message||e),true);}
+}
+async function downloadPdf(name) {
+ try { const c=await canvasFor(); const {jsPDF}=window.jspdf; const pdf=new jsPDF('p','mm','a4'); const w=pdf.internal.pageSize.getWidth(),h=pdf.internal.pageSize.getHeight();
+  pdf.addImage(c.toDataURL('image/jpeg',.96),'JPEG',0,0,w,h); const blob=pdf.output('blob'); saveBlob(blob,baseName(name)+'.pdf'); }
+ catch(e){setMessage('appMessage','PDF डाउनलोड अयशस्वी: '+(e.message||e),true);}
+}
+async function adminLoad() {
+ const [{data:rows,error:rowErr},{data:profiles,error:profErr}]=await Promise.all([
+  sb.from('biodata').select('*').order('created_at',{ascending:false}),
+  sb.from('profiles').select('id')
+ ]);
+ if(rowErr) throw rowErr;
+ if(profErr) throw profErr;
+ $('adminTotal').textContent=(rows||[]).length; $('adminUsers').textContent=(profiles||[]).length;
+ const today=new Date().toISOString().slice(0,10);
+ $('adminToday').textContent=(rows||[]).filter(r=>(r.created_at||'').slice(0,10)===today).length;
+ currentRecords=rows||[];
+ renderAdminRows();
+}
+function renderAdminRows() {
+ const q=$('adminSearch').value.trim().toLocaleLowerCase();
+ const rows=currentRecords.filter(r=>[r.name,r.contact,r.education,r.birthplace,r.address].join(' ').toLocaleLowerCase().includes(q));
+ $('adminRows').innerHTML=rows.map(r=>`<tr><td>${escapeHtml((r.title||'')+' '+(r.name||''))}</td><td>${escapeHtml(r.contact||'—')}</td><td>${escapeHtml(r.education||'—')}</td><td>${escapeHtml(r.birthplace||r.address||'—')}</td><td><button class="btn light" data-admin-view="${r.id}">पाहा</button> <button class="btn danger" data-admin-delete="${r.id}">Delete</button></td></tr>`).join('');
+ $('adminEmpty').classList.toggle('hidden',rows.length>0);
+}
+async function onSignedIn(user) {
+ currentUser=user;
+ const {data:profile,error}=await sb.from('profiles').select('role,display_name').eq('id',user.id).maybeSingle();
+ if(error) throw error;
+ currentProfile=profile;
+ showApp(); $('userEmailLabel').textContent=user.email||'';
+ $('welcomeTitle').textContent='नमस्कार, '+(profile?.display_name||user.email);
+ $('adminNavBtn').classList.toggle('hidden',profile?.role!=='admin');
+ showSection('userHome');
+ await loadMyRecords();
+}
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault(); if(!sb) return;
+ const email=get('authEmail'),password=$('authPassword').value;
+ $('authSubmit').disabled=true; hideMessage('authMessage');
+ try {
+  if(isSignup) {
+   const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+   if(error) throw error;
+   if(data.session) await onSignedIn(data.user);
+   else setMessage('authMessage','नोंदणी झाली. कृपया ईमेलमधील पडताळणी लिंक उघडा आणि नंतर लॉगिन करा.');
+  } else {
+   const {data,error}=await sb.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   await onSignedIn(data.user);
+  }
+ } catch(err){setMessage('authMessage',err.message||'लॉगिन अयशस्वी.',true);}
+ finally{$('authSubmit').disabled=false;}
+});
+$('toggleAuth').addEventListener('click',()=>{isSignup=!isSignup;$('authTitle').textContent=isSignup?'नवीन सदस्य नोंदणी':'सदस्य लॉगिन';$('authSubmit').textContent=isSignup?'नोंदणी करा':'लॉगिन करा';$('toggleAuth').textContent=isSignup?'लॉगिन करा':'नवीन खाते तयार करा';$('authPassword').autocomplete=isSignup?'new-password':'current-password';hideMessage('authMessage');});
+$('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();currentUser=null;showAuth();});
+$('newBioBtn').addEventListener('click',()=>{clearForm();showSection('bioEditor');});
+$('listNewBtn').addEventListener('click',()=>{clearForm();showSection('bioEditor');});
+$('myBiodataBtn').addEventListener('click',async()=>{await loadMyRecords();showSection('myList');});
+$('cancelEditBtn').addEventListener('click',()=>{clearForm();showSection('userHome');});
+$('bioForm').addEventListener('submit',saveBio);
+$('photo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>5*1024*1024){alert('फोटो 5 MB पेक्षा मोठा आहे.');e.target.value='';return;}photoFile=f;const reader=new FileReader();reader.onload=()=>{$('photoPreview').innerHTML=`<img src="${reader.result}" alt="निवडलेला फोटो">`;};reader.readAsDataURL(f);});
+$('myRows').addEventListener('click',async e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.delete,view=e.target.dataset.view;
+ if(edit){const r=currentRecords.find(x=>x.id===edit);if(r)await fillForm(r);}
+ if(del) await deleteRecord(del);
+ if(view){const r=currentRecords.find(x=>x.id===view);if(r)await openPreview(r);}
+});
+$('adminNavBtn').addEventListener('click',async()=>{try{await adminLoad();showSection('adminPanel');}catch(e){setMessage('appMessage',e.message,true);}});
+$('refreshAdminBtn').addEventListener('click',async()=>{try{await adminLoad();}catch(e){setMessage('appMessage',e.message,true);}});
+$('adminSearch').addEventListener('input',renderAdminRows);
+$('adminRows').addEventListener('click',async e=>{
+ const view=e.target.dataset.adminView,del=e.target.dataset.adminDelete;
+ if(view){const r=currentRecords.find(x=>x.id===view);if(r)await openPreview(r);}
+ if(del){if(!confirm('हा बायोडाटा डिलीट करायचा आहे?'))return;const r=currentRecords.find(x=>x.id===del);const {error}=await sb.from('biodata').delete().eq('id',del);if(error){setMessage('appMessage',error.message,true);return;}if(r?.photo_path)await sb.storage.from(STORAGE_BUCKET).remove([r.photo_path]);await adminLoad();}
+});
+$('previewClose').addEventListener('click',closePreview);
+$('previewJpeg').addEventListener('click',()=>downloadJpeg($('o_shortname').textContent));
+$('previewPdf').addEventListener('click',()=>downloadPdf($('o_shortname').textContent));
+$('previewPrint').addEventListener('click',()=>window.print());
+if(!configReady) {
+ showAuth(); $('authForm').classList.add('hidden');
+ setMessage('authMessage','सेटअप बाकी आहे: index.html मध्ये SUPABASE_URL आणि SUPABASE_ANON_KEY भरा. त्यानंतर supabase.sql चालवा.');
+} else {
+ sb.auth.onAuthStateChange((_event,session)=>{ if(session?.user && !currentUser) onSignedIn(session.user).catch(e=>setMessage('appMessage',e.message,true)); });
+ sb.auth.getSession().then(({data})=>{if(data.session)onSignedIn(data.session.user).catch(e=>setMessage('authMessage',e.message,true));});
+}
+})();
+</script>
+</body>
+</html>
