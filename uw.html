@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>बेलदार समाज - परिचय पत्र</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50:  #f8fafc;
+            --white:     #ffffff;
+            --primary:   #0f172a;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-800);
+            padding: 30px 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .wizard-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+            padding: 36px 32px;
+        }
+
+        .header-meta {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .header-meta h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            letter-spacing: -0.5px;
+        }
+        .header-meta p {
+            font-size: 0.88rem;
+            color: var(--slate-500);
+            margin-top: 4px;
+        }
+
+        /* --- Stepper Indicator --- */
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            position: relative;
+        }
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            height: 2px;
+            width: 100%;
+            background: var(--slate-200);
+            z-index: 1;
+        }
+        .step-item {
+            position: relative;
+            z-index: 2;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid var(--slate-200);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--slate-500);
+            transition: all 0.25s ease;
+        }
+        .step-item.active {
+            background: var(--slate-900);
+            border-color: var(--slate-900);
+            color: var(--white);
+        }
+        .step-item.completed {
+            background: var(--slate-100);
+            border-color: var(--slate-900);
+            color: var(--slate-900);
+        }
+
+        /* --- Steps Content --- */
+        .wizard-step {
+            display: none;
+        }
+        .wizard-step.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--slate-900);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--slate-100);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Inputs & Labels --- */
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .row {
+            display: flex;
+            gap: 14px;
+        }
+        .row > div { flex: 1; }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--slate-700);
+            margin-bottom: 6px;
+        }
+        .req { color: #dc2626; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: var(--slate-900);
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--slate-800);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+        }
+        input::placeholder, textarea::placeholder {
+            color: var(--slate-400);
+            font-size: 0.85rem;
+        }
+
+        /* --- Photo Upload Minimal --- */
+        .photo-uploader {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border: 1px dashed var(--slate-200);
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+            background: var(--slate-50);
+        }
+        .photo-preview {
+            width: 64px;
+            height: 78px;
+            border-radius: 6px;
+            border: 1px solid var(--slate-200);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-400);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-action button {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--slate-700);
+            cursor: pointer;
+        }
+        .photo-action button:hover {
+            background: var(--slate-100);
+        }
+
+        /* --- Wizard Controls --- */
+        .btn-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--slate-100);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-dark {
+            background: var(--slate-900);
+            color: var(--white);
+        }
+        .btn-dark:hover {
+            background: var(--slate-800);
+        }
+        .btn-light {
+            background: var(--white);
+            color: var(--slate-600);
+            border: 1px solid var(--slate-200);
+        }
+        .btn-light:hover {
+            background: var(--slate-50);
+            color: var(--slate-900);
+        }
+
+        /* --- Ready / Output State --- */
+        .output-box {
+            display: none;
+            text-align: center;
+            padding: 24px 10px;
+        }
+        .output-box .icon-success {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .output-box h3 {
+            font-size: 1.15rem;
+            color: var(--slate-900);
+            margin-bottom: 6px;
+        }
+        .output-box p {
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            margin-bottom: 24px;
+        }
+        .export-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* --- MINIMAL PRINT A4 SHEET --- */
+        #printArea {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--white);
+            font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+            color: var(--slate-900);
+            padding: 22mm 20mm;
+            box-sizing: border-box;
+        }
+        .sheet {
+            width: 100%;
+        }
+        .sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid var(--slate-900);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+        .sheet-header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--slate-900);
+            letter-spacing: -0.5px;
+        }
+        .sheet-header-sub {
+            font-size: 13px;
+            color: var(--slate-500);
+            font-weight: 500;
+        }
+        .sheet-profile-grid {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .sheet-photo {
+            width: 135px;
+            height: 175px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+            flex-shrink: 0;
+            background: var(--slate-100);
+        }
+        .sheet-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .sheet-primary-data {
+            flex-grow: 1;
+        }
+        .sheet-person-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 12px;
+        }
+        .sheet-data-table {
+            width: 100%;
+            font-size: 13.5px;
+            line-height: 1.9;
+            border-collapse: collapse;
+        }
+        .sheet-data-table td:first-child {
+            width: 28%;
+            font-weight: 600;
+            color: var(--slate-600);
+        }
+        .sheet-section {
+            margin-top: 18px;
+        }
+        .sheet-section-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate-900);
+            border-bottom: 1px solid var(--slate-200);
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+        }
+        .sheet-box {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 210mm;
+                padding: 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wizard-container">
+    <div class="header-meta">
+        <h1>बेलदार समाज परिचय पत्र</h1>
+        <p>वैवाहिक माहिती भरणा व डाऊनलोड</p>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <div class="stepper" id="stepper">
+        <div class="step-item active" id="dot-1">1</div>
+        <div class="step-item" id="dot-2">2</div>
+        <div class="step-item" id="dot-3">3</div>
+    </div>
+
+    <!-- Wizard Form -->
+    <form id="wizardForm">
+        
+        <!-- STEP 1: Personal Info -->
+        <div class="wizard-step active" id="step-1">
+            <div class="step-title"><i class="fa-regular fa-user"></i> १. वैयक्तिक तपशील</div>
+
+            <div class="photo-uploader">
+                <div class="photo-preview" id="photoPreview">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <div class="photo-action">
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    <button type="button" onclick="document.getElementById('photoInput').click()">फोटो जोडा</button>
+                    <div style="font-size: 0.72rem; color: var(--slate-400); margin-top: 4px;">पासपोर्ट साइज फोटो (ऐच्छिक)</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div style="flex: 0.35;">
+                    <div class="input-group">
+                        <label>स्वरूप <span class="req">*</span></label>
+                        <select id="title" required>
+                            <option value="ची.">ची. (वर)</option>
+                            <option value="कु.">कु. (वधू)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="flex: 0.65;">
+                    <div class="input-group">
+                        <label>पूर्ण नाव <span class="req">*</span></label>
+                        <input type="text" id="name" placeholder="उदा. राहुल सुरेश बेलदार" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="input-group">
+                        <label>जन्म तारीख <span class="req">*</span></label>
+                        <input type="date" id="dob" required>
+                    </div>
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label>वेळ</label>
+                        <input type="time" id="time">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="input-group">
+                        <label>जन्म ठिकाण</label>
+                        <input type="text" id="birthplace" placeholder="उदा. पुणे">
+                    </div>
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label>वर्ण</label>
+                        <select id="varna">
+                            <option value="गौर">गौर</option>
+                            <option value="मध्यम">मध्यम</option>
+                            <option value="सावळा">सावळा</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>उंची <span class="req">*</span></label>
+                <input type="text" id="height" placeholder="उदा. ५ फूट ७ इंच" required>
+            </div>
+        </div>
+
+        <!-- STEP 2: Career & Education -->
+        <div class="wizard-step" id="step-2">
+            <div class="step-title"><i class="fa-solid fa-graduation-cap"></i> २. शिक्षण आणि अपेक्षा</div>
+
+            <div class="input-group">
+                <label>शिक्षण <span class="req">*</span></label>
+                <input type="text" id="education" placeholder="उदा. B.Tech / MBA / पदवीधर" required>
+            </div>
+
+            <div class="input-group">
+                <label>नोकरी / व्यवसाय तपशील</label>
+                <input type="text" id="occupation" placeholder="उदा. सॉफ्टवेअर डेव्हलपर, पुणे (वार्षिक पॅकेज...)">
+            </div>
+
+            <div class="input-group">
+                <label>अपेक्षा <span class="req">*</span></label>
+                <textarea id="expectations" rows="3" placeholder="उदा. अनुरूप शिक्षण, सुस्वभावी, संस्कारी..." required></textarea>
+            </div>
+        </div>
+
+        <!-- STEP 3: Family & Contact -->
+        <div class="wizard-step" id="step-3">
+            <div class="step-title"><i class="fa-solid fa-people-roof"></i> ३. कौटुंबिक आणि संपर्क तपशील</div>
+
+            <div class="input-group">
+                <label>वडीलांचे नाव <span class="req">*</span></label>
+                <input type="text" id="father" placeholder="वडिलांचे पूर्ण नाव" required>
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="input-group">
+                        <label>वडिलांचा व्यवसाय</label>
+                        <input type="text" id="father_occupation" placeholder="नोकरी / व्यवसाय">
+                    </div>
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label>शेती</label>
+                        <input type="text" id="farming" placeholder="उदा. ५ एकर / बागायत">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="input-group">
+                        <label>भाऊ</label>
+                        <input type="text" id="brothers" placeholder="उदा. १ विवाहित">
+                    </div>
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label>बहीण</label>
+                        <input type="text" id="sisters" placeholder="उदा. १ लहान">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>मामाचे नाव</label>
+                <input type="text" id="mama" placeholder="मामाचे नाव व गाव">
+            </div>
+
+            <div class="input-group">
+                <label>पत्ता <span class="req">*</span></label>
+                <textarea id="address" rows="2" placeholder="सध्याचा मुक्काम / पत्ता" required></textarea>
+            </div>
+
+            <div class="row">
+                <div>
+                    <div class="input-group">
+                        <label>संपर्क व्यक्ती</label>
+                        <input type="text" id="contact_person" placeholder="उदा. वडील / स्वतः">
+                    </div>
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label>मोबाईल नंबर <span class="req">*</span></label>
+                        <input type="tel" id="contact" placeholder="१० अंकी क्रमांक" pattern="[0-9]{10}" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-controls" id="wizardControls">
+            <button type="button" class="btn btn-light" id="prevBtn" onclick="navigateStep(-1)" style="visibility: hidden;">
+                <i class="fa-solid fa-arrow-left"></i> मागे
+            </button>
+            <button type="button" class="btn btn-dark" id="nextBtn" onclick="navigateStep(1)">
+                पुढे <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </form>
+
+    <!-- Success / Output State -->
+    <div class="output-box" id="outputBox">
+        <div class="icon-success"><i class="fa-solid fa-check"></i></div>
+        <h3>माहिती सेव्ह झाली आहे!</h3>
+        <p>खालील पर्यायांचा वापर करून तुम्ही परिचय पत्र सेव्ह करू शकता.</p>
+
+        <div class="export-actions">
+            <button type="button" class="btn btn-light" onclick="window.print()">
+                <i class="fa-solid fa-print"></i> प्रिंट
+            </button>
+            <button type="button" class="btn btn-dark" id="savePdfBtn">
+                <i class="fa-regular fa-file-pdf"></i> PDF डाऊनलोड
+            </button>
+            <button type="button" class="btn btn-light" onclick="restartWizard()">
+                नवीन फॉर्म
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- PRINT A4 SHEET (Clean & Minimal) -->
+<div id="printArea">
+    <div class="sheet">
+        <div class="sheet-header">
+            <div>
+                <div class="sheet-header-title">बायोडेटा / परिचय पत्र</div>
+                <div class="sheet-header-sub">बेलदार समाज</div>
+            </div>
+            <div style="font-size: 12px; color: var(--slate-400);">व्यक्तिगत माहिती</div>
+        </div>
+
+        <div class="sheet-profile-grid">
+            <div class="sheet-photo">
+                <img id="p_photo" crossOrigin="anonymous">
+            </div>
+            <div class="sheet-primary-data">
+                <div class="sheet-person-name" id="p_name"></div>
+                <table class="sheet-data-table">
+                    <tr><td>जन्म तारीख</td><td>: <span id="p_dob"></span></td></tr>
+                    <tr><td>जन्म वेळ व ठिकाण</td><td>: <span id="p_time"></span>, <span id="p_birthplace"></span></td></tr>
+                    <tr><td>वर्ण व उंची</td><td>: <span id="p_varna"></span>, <span id="p_height"></span></td></tr>
+                    <tr><td>शिक्षण</td><td>: <strong id="p_education"></strong></td></tr>
+                    <tr><td>नोकरी / व्यवसाय</td><td>: <span id="p_occupation"></span></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="sheet-section">
+            <div class="sheet-section-title">अपेक्षा</div>
+            <div class="sheet-box" id="p_expectations"></div>
+        </div>
+
+        <div class="sheet-section">
+            <div class="sheet-section-title">कौटुंबिक माहिती</div>
+            <table class="sheet-data-table">
+                <tr><td>वडीलांचे नाव</td><td>: <span id="p_father"></span></td></tr>
+                <tr><td>व्यवसाय / शेती</td><td>: <span id="p_father_occupation"></span> / <span id="p_farming"></span></td></tr>
+                <tr><td>भाऊ / बहिण</td><td>: <span id="p_brothers"></span> / <span id="p_sisters"></span></td></tr>
+                <tr><td>मामाचे नाव</td><td>: <span id="p_mama"></span></td></tr>
+            </table>
+        </div>
+
+        <div class="sheet-section">
+            <div class="sheet-section-title">संपर्क</div>
+            <table class="sheet-data-table">
+                <tr><td>पत्ता</td><td>: <span id="p_address"></span></td></tr>
+                <tr><td>संपर्क व्यक्ती</td><td>: <span id="p_contact_person"></span></td></tr>
+                <tr><td>मोबाईल नंबर</td><td>: <strong id="p_contact"></strong></td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    const totalSteps = 3;
+    let photoData = '';
+
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+
+    // Photo selection
+    photoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                photoPreview.innerHTML = `<img src="${event.target.result}">`;
+                photoData = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function navigateStep(direction) {
+        if (direction === 1) {
+            // Validate current step fields
+            const stepElement = document.getElementById(`step-${currentStep}`);
+            const inputs = stepElement.querySelectorAll('input[required], select[required], textarea[required]');
+            for (let input of inputs) {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    return;
+                }
+            }
+
+            if (currentStep === totalSteps) {
+                finalizeForm();
+                return;
+            }
+        }
+
+        currentStep += direction;
+        updateWizardUI();
+    }
+
+    function updateWizardUI() {
+        // Steps visibility
+        document.querySelectorAll('.wizard-step').forEach((el, index) => {
+            el.classList.toggle('active', (index + 1) === currentStep);
+        });
+
+        // Step Dots
+        for (let i = 1; i <= totalSteps; i++) {
+            const dot = document.getElementById(`dot-${i}`);
+            dot.classList.remove('active', 'completed');
+            if (i === currentStep) {
+                dot.classList.add('active');
+            } else if (i < currentStep) {
+                dot.classList.add('completed');
+            }
+        }
+
+        // Back button visibility
+        document.getElementById('prevBtn').style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
+
+        // Next button text
+        const nextBtn = document.getElementById('nextBtn');
+        if (currentStep === totalSteps) {
+            nextBtn.innerHTML = 'बायोडेटा तयार करा <i class="fa-solid fa-check"></i>';
+        } else {
+            nextBtn.innerHTML = 'पुढे <i class="fa-solid fa-arrow-right"></i>';
+        }
+    }
+
+    function formatDate(val) {
+        if (!val) return '—';
+        const [y, m, d] = val.split('-');
+        return `${d}/${m}/${y}`;
+    }
+
+    function formatTime(val) {
+        if (!val) return '—';
+        const parts = val.split(':');
+        let h = parseInt(parts[0]);
+        const m = parts[1];
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${m} ${ampm}`;
+    }
+
+    function finalizeForm() {
+        // Bind Print data
+        const getVal = id => document.getElementById(id).value.trim() || '—';
+
+        const fullName = `${document.getElementById('title').value} ${document.getElementById('name').value.trim()}`;
+        document.getElementById('p_name').textContent = fullName;
+        document.getElementById('p_dob').textContent = formatDate(document.getElementById('dob').value);
+        document.getElementById('p_time').textContent = formatTime(document.getElementById('time').value);
+        document.getElementById('p_birthplace').textContent = getVal('birthplace');
+        document.getElementById('p_varna').textContent = getVal('varna');
+        document.getElementById('p_height').textContent = getVal('height');
+        document.getElementById('p_education').textContent = getVal('education');
+        document.getElementById('p_occupation').textContent = getVal('occupation');
+        document.getElementById('p_expectations').textContent = getVal('expectations');
+        document.getElementById('p_father').textContent = getVal('father');
+        document.getElementById('p_father_occupation').textContent = getVal('father_occupation');
+        document.getElementById('p_farming').textContent = getVal('farming');
+        document.getElementById('p_brothers').textContent = getVal('brothers');
+        document.getElementById('p_sisters').textContent = getVal('sisters');
+        document.getElementById('p_mama').textContent = getVal('mama');
+        document.getElementById('p_address').textContent = getVal('address');
+        document.getElementById('p_contact_person').textContent = getVal('contact_person');
+        document.getElementById('p_contact').textContent = getVal('contact');
+
+        const printPhoto = document.getElementById('p_photo');
+        if (photoData) {
+            printPhoto.src = photoData;
+        } else {
+            printPhoto.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect fill="%23f1f5f9" width="100%" height="100%"/><text x="50%" y="50%" fill="%2394a3b8" text-anchor="middle" font-size="12" font-family="sans-serif" dy=".3em">No Photo</text></svg>`;
+        }
+
+        // Hide form and show download card
+        document.getElementById('wizardForm').style.display = 'none';
+        document.getElementById('stepper').style.display = 'none';
+        document.getElementById('outputBox').style.display = 'block';
+    }
+
+    document.getElementById('savePdfBtn').onclick = () => {
+        const element = document.getElementById('printArea');
+        const originalStyle = { position: element.style.position, left: element.style.left };
+
+        element.style.position = 'static';
+        element.style.left = 'auto';
+
+        const name = (document.getElementById('name').value || 'बायोडेटा').trim();
+
+        html2canvas(element, {
+            scale: 2.5,
+            useCORS: true,
+            backgroundColor: '#ffffff'
+        }).then(canvas => {
+            element.style.position = originalStyle.position;
+            element.style.left = originalStyle.left;
+
+            const imgData = canvas.toDataURL('image/jpeg', 0.95);
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+            pdf.save(`${name}-परिचय-पत्र.pdf`);
+        });
+    };
+
+    function restartWizard() {
+        document.getElementById('wizardForm').reset();
+        photoData = '';
+        photoPreview.innerHTML = '<i class="fa-solid fa-camera"></i>';
+        currentStep = 1;
+        updateWizardUI();
+
+        document.getElementById('outputBox').style.display = 'none';
+        document.getElementById('wizardForm').style.display = 'block';
+        document.getElementById('stepper').style.display = 'flex';
+    }
+</script>
+</body>
+</html>
