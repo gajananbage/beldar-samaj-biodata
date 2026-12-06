@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>बेलदार समाज - परिचय पत्र जनरेटर</title>
+    <meta name="description" content="बेलदार समाज परिचय पत्र - भरणा व डाऊनलोड सुविधा.">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Open+Sans:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #b8860b;
+            --gold-light: #d4af37;
+            --red: #c0392b;
+            --text: #333;
+            --bg: #fdf6e3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Serif Devanagari', sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #f5e6cc 100%);
+            padding: 15px;
+            color: var(--text);
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--gold-light);
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        h2 { text-align: center; color: var(--red); font-size: 1.5em; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; color: var(--red); margin-bottom: 5px; }
+        .required::after { content: " *"; color: red; }
+        
+        input, select, textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px;
+            font-family: inherit; font-size: 1em; background: #fffdf0;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: none; }
+
+        .row { display: flex; gap: 15px; }
+        .row > div { flex: 1; }
+
+        /* Photo Preview */
+        .photo-preview {
+            width: 120px; height: 150px; margin: 10px auto; border: 3px dashed var(--gold);
+            border-radius: 10px; display: flex; justify-content: center; align-items: center;
+            font-size: 30px; color: #ccc; cursor: pointer; overflow: hidden; background: #f9f9f9;
+        }
+        .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; padding: 12px 20px; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 1em; cursor: pointer; text-align: center;
+            color: white; transition: 0.3s; margin: 5px;
+        }
+        .btn-gold { background: var(--gold); }
+        .btn-gold:hover { background: #996b05; }
+        .btn-green { background: #27ae60; }
+        .btn-red { background: #c0392b; }
+        .btn-blue { background: #2980b9; }
+        .btn-gray { background: #7f8c8d; }
+
+        .center { text-align: center; }
+
+        /* Success Message & Download Options */
+        .success-box, #downloadOptions { display: none; text-align: center; margin-top: 20px; }
+        .success-box { padding: 15px; background: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb; }
+
+        /* --- A4 Print Templates (Hidden by default) --- */
+        .biodata-template {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            position: absolute;
+            left: -9999px; /* Hide off-screen */
+            top: 0;
+            padding: 15mm;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Traditional Template */
+        #templateTraditional { font-family: 'Noto Serif Devanagari', serif; background: var(--bg); border: 10mm solid white;}
+        .trad-border { border: 5px double var(--gold); padding: 10mm; height: 100%; }
+        .trad-title { text-align: center; font-size: 28px; font-weight: bold; color: var(--gold); margin-bottom: 20px; text-decoration: underline; }
+        .trad-table { width: 100%; border-collapse: collapse; line-height: 1.8; }
+        .trad-table td { vertical-align: top; padding: 5px 0; }
+        .trad-label { width: 35%; font-weight: bold; color: #555; }
+        .trad-photo { width: 150px; height: 200px; border: 3px solid var(--gold); border-radius: 8px; overflow: hidden; margin: 0 auto; }
+        .trad-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .trad-section { margin-top: 20px; border-top: 2px dashed var(--gold); padding-top: 10px; }
+
+        /* Modern Template */
+        #templateModern { font-family: 'Open Sans', sans-serif; color: #222; }
+        .mod-border { border: 3px solid #222; padding: 10mm; height: 100%; position: relative; }
+        .mod-title { text-align: right; font-size: 26px; font-weight: bold; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; }
+        .mod-flex { display: flex; gap: 20px; }
+        .mod-photo { width: 160px; height: 210px; border: 2px solid #222; border-radius: 5px; flex-shrink: 0; }
+        .mod-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .mod-info { flex-grow: 1; }
+        .mod-section-title { font-size: 18px; font-weight: bold; background: #f0f0f0; padding: 5px 10px; margin: 15px 0 10px; border-left: 4px solid #222; }
+
+        /* Print Media Query */
+        @media print {
+            body * { visibility: hidden; }
+            .biodata-template.active, .biodata-template.active * { visibility: visible; }
+            .biodata-template.active { position: absolute; left: 0; top: 0; width: 210mm; margin: 0; padding: 0; border: none; }
+            .form-container, #downloadOptions { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container" id="mainForm">
+    <div class="heading">बेलदार समाज</div>
+    <h2>परिचय पत्र भरा</h2>
+
+    <form id="biodataForm" onsubmit="event.preventDefault(); finalizeBiodata();">
+        <div class="form-group row">
+            <div>
+                <label class="required">ची. / कु.</label>
+                <select id="f_title" required>
+                    <option value="">निवडा</option>
+                    <option value="ची.">ची. (वर)</option>
+                    <option value="कु.">कु. (वधू)</option>
+                </select>
+            </div>
+            <div style="flex: 2;">
+                <label class="required">पूर्ण नाव</label>
+                <input type="text" id="f_name" required>
+            </div>
+        </div>
+
+        <div class="center">
+            <label class="required">पासपोर्ट फोटो</label>
+            <input type="file" id="f_photo" accept="image/*" style="display:none;" onchange="previewPhoto(event)">
+            <div class="photo-preview" onclick="document.getElementById('f_photo').click()">
+                <i class="fas fa-camera" id="photoIcon"></i>
+                <img id="photoImg" style="display:none;">
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div><label class="required">जन्म तारीख</label><input type="date" id="f_dob" required></div>
+            <div><label>जन्म वेळ</label><input type="time" id="f_time"></div>
+        </div>
+
+        <div class="form-group row">
+            <div><label>जन्म ठिकाण</label><input type="text" id="f_birthplace"></div>
+            <div>
+                <label class="required">वर्ण</label>
+                <select id="f_varna" required>
+                    <option value="">निवडा</option>
+                    <option>गौर</option>
+                    <option>सावळा</option>
+                    <option>गहूवर्णीय</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div><label class="required">उंची</label><input type="text" id="f_height" required placeholder="उदा. 5 फूट 6 इंच"></div>
+            <div><label class="required">शिक्षण</label><input type="text" id="f_edu" required></div>
+        </div>
+
+        <div class="form-group">
+            <label>व्यवसाय / नोकरी</label>
+            <input type="text" id="f_job">
+        </div>
+
+        <div class="form-group">
+            <label class="required">अपेक्षा</label>
+            <textarea id="f_expect" required rows="2" placeholder="उदा. सुशिक्षित आणि समजूतदार जोडीदार"></textarea>
+        </div>
+
+        <h3 style="margin:20px 0 10px; color:var(--gold);">कौटुंबिक माहिती</h3>
+
+        <div class="form-group">
+            <label class="required">वडीलांचे पूर्ण नाव</label>
+            <input type="text" id="f_father" required>
+        </div>
+
+        <div class="form-group row">
+            <div><label>वडीलांचा व्यवसाय</label><input type="text" id="f_fatherjob"></div>
+            <div><label>शेती</label><input type="text" id="f_farm"></div>
+        </div>
+
+        <div class="form-group row">
+            <div><label>भाऊ</label><input type="text" id="f_bro" placeholder="उदा. १ विवाहित"></div>
+            <div><label>बहीण</label><input type="text" id="f_sis" placeholder="उदा. १ अविवाहित"></div>
+        </div>
+
+        <div class="form-group">
+            <label>मामाचे नाव व गाव</label>
+            <input type="text" id="f_mama">
+        </div>
+
+        <div class="form-group">
+            <label class="required">सध्याचा पत्ता</label>
+            <textarea id="f_address" required rows="2"></textarea>
+        </div>
+
+        <div class="form-group row">
+            <div><label class="required">मोबाईल नंबर</label><input type="tel" id="f_mobile" required pattern="[0-9]{10}"></div>
+            <div><label>संपर्क व्यक्ती</label><input type="text" id="f_contactp" placeholder="उदा. स्वतः किंवा वडील"></div>
+        </div>
+
+        <div class="center" style="margin-top:20px;">
+            <button type="submit" class="btn btn-gold" style="width: 100%;">परिचय पत्र तयार करा <i class="fas fa-magic"></i></button>
+        </div>
+    </form>
+
+    <!-- Success & Templates Choice -->
+    <div class="success-box" id="successBox">
+        <h3><i class="fas fa-check-circle"></i> माहिती यशस्वीरीत्या सेव्ह झाली!</h3>
+        <p style="margin-top: 10px;">आता डिझाईन निवडा:</p>
+        <button class="btn btn-gold" onclick="selectTemplate('templateTraditional')">पारंपरिक डिझाईन</button>
+        <button class="btn btn-blue" onclick="selectTemplate('templateModern')">आधुनिक डिझाईन</button>
+        <br><br>
+        <button class="btn btn-gray" onclick="editForm()">माहिती बदला</button>
+    </div>
+
+    <!-- Download Options -->
+    <div id="downloadOptions">
+        <h3 id="selectedDesignText" style="margin-bottom: 15px; color: var(--gold);"></h3>
+        <button class="btn btn-green" onclick="downloadImage()">JPEG डाऊनलोड <i class="fas fa-image"></i></button>
+        <button class="btn btn-red" onclick="downloadPDF()">PDF डाऊनलोड <i class="fas fa-file-pdf"></i></button>
+        <button class="btn btn-gray" onclick="window.print()">थेट प्रिंट करा <i class="fas fa-print"></i></button>
+    </div>
+</div>
+
+<!-- ================= TEMPLATE 1: TRADITIONAL ================= -->
+<div id="templateTraditional" class="biodata-template">
+    <div class="trad-border">
+        <div class="trad-title">|| श्री गणेशाय नमः ||<br><span style="font-size: 22px;">परिचय पत्र</span></div>
+        <table class="trad-table">
+            <tr>
+                <td class="trad-label">नाव</td>
+                <td>: <span class="d_name"></span></td>
+                <td rowspan="7" style="width:30%; text-align:center;">
+                    <div class="trad-photo"><img class="d_photo"></div>
+                </td>
+            </tr>
+            <tr><td class="trad-label">जन्म ता. व वेळ</td><td>: <span class="d_dob"></span> <span class="d_time"></span></td></tr>
+            <tr><td class="trad-label">जन्म ठिकाण</td><td>: <span class="d_birthplace"></span></td></tr>
+            <tr><td class="trad-label">वर्ण व उंची</td><td>: <span class="d_varna"></span>, <span class="d_height"></span></td></tr>
+            <tr><td class="trad-label">शिक्षण</td><td>: <span class="d_edu"></span></td></tr>
+            <tr><td class="trad-label">व्यवसाय</td><td>: <span class="d_job"></span></td></tr>
+            <tr><td class="trad-label">अपेक्षा</td><td>: <span class="d_expect"></span></td></tr>
+        </table>
+
+        <div class="trad-section">
+            <h3 style="text-align:center; color:var(--gold); margin-bottom:10px;">कौटुंबिक माहिती</h3>
+            <table class="trad-table">
+                <tr><td class="trad-label">वडीलांचे नाव</td><td>: <span class="d_father"></span></td></tr>
+                <tr><td class="trad-label">व्यवसाय / शेती</td><td>: <span class="d_fatherjob"></span> / <span class="d_farm"></span></td></tr>
+                <tr><td class="trad-label">भाऊ / बहीण</td><td>: <span class="d_bro"></span> / <span class="d_sis"></span></td></tr>
+                <tr><td class="trad-label">मामाचे नाव</td><td>: <span class="d_mama"></span></td></tr>
+                <tr><td class="trad-label">पत्ता</td><td>: <span class="d_address"></span></td></tr>
+            </table>
+        </div>
+
+        <div class="trad-section" style="text-align:center; font-size:18px;">
+            <strong>संपर्क:</strong> <span class="d_contactp"></span> - <strong style="color:var(--red);"><span class="d_mobile"></span></strong>
+        </div>
+    </div>
+</div>
+
+<!-- ================= TEMPLATE 2: MODERN ================= -->
+<div id="templateModern" class="biodata-template">
+    <div class="mod-border">
+        <div class="mod-title">परिचय पत्र <br><span style="font-size: 14px; font-weight: normal; color: #666;">बेलदार समाज</span></div>
+        
+        <div class="mod-flex">
+            <div class="mod-photo"><img class="d_photo"></div>
+            <div class="mod-info">
+                <h2 style="margin-top:0; color:#222;" class="d_name"></h2>
+                
+                <div class="mod-section-title">वैयक्तिक माहिती</div>
+                <table class="trad-table">
+                    <tr><td class="trad-label">जन्म</td><td>: <span class="d_dob"></span> <span class="d_time"></span></td></tr>
+                    <tr><td class="trad-label">जन्म ठिकाण</td><td>: <span class="d_birthplace"></span></td></tr>
+                    <tr><td class="trad-label">शारीरिक ठेवण</td><td>: <span class="d_height"></span>, <span class="d_varna"></span></td></tr>
+                    <tr><td class="trad-label">शिक्षण</td><td>: <span class="d_edu"></span></td></tr>
+                    <tr><td class="trad-label">व्यवसाय</td><td>: <span class="d_job"></span></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="mod-section-title">कौटुंबिक माहिती</div>
+        <table class="trad-table">
+            <tr><td class="trad-label">वडीलांचे नाव</td><td>: <span class="d_father"></span></td></tr>
+            <tr><td class="trad-label">व्यवसाय / शेती</td><td>: <span class="d_fatherjob"></span> / <span class="d_farm"></span></td></tr>
+            <tr><td class="trad-label">भाऊ / बहीण</td><td>: <span class="d_bro"></span> / <span class="d_sis"></span></td></tr>
+            <tr><td class="trad-label">मामाचे नाव</td><td>: <span class="d_mama"></span></td></tr>
+        </table>
+
+        <div class="mod-section-title">अपेक्षा व संपर्क</div>
+        <table class="trad-table">
+            <tr><td class="trad-label">अपेक्षा</td><td>: <span class="d_expect"></span></td></tr>
+            <tr><td class="trad-label">पत्ता</td><td>: <span class="d_address"></span></td></tr>
+            <tr><td class="trad-label">संपर्क व्यक्ती</td><td>: <span class="d_contactp"></span> (<span class="d_mobile" style="font-weight:bold;"></span>)</td></tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    let photoDataURL = "";
+    let activeTemplate = "";
+
+    // Photo Preview Logic
+    function previewPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                photoDataURL = e.target.result;
+                document.getElementById('photoImg').src = photoDataURL;
+                document.getElementById('photoImg').style.display = 'block';
+                document.getElementById('photoIcon').style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Format Date (YYYY-MM-DD to DD/MM/YYYY)
+    function formatDate(dateString) {
+        if (!dateString) return "";
+        const [y, m, d] = dateString.split('-');
+        return `${d}/${m}/${y}`;
+    }
+
+    // Process Form and Map to Templates
+    function finalizeBiodata() {
+        if (!photoDataURL) { alert("कृपया फोटो अपलोड करा."); return; }
+
+        const fields = ['title', 'name', 'dob', 'time', 'birthplace', 'varna', 'height', 'edu', 'job', 'expect', 'father', 'fatherjob', 'farm', 'bro', 'sis', 'mama', 'address', 'mobile', 'contactp'];
+        
+        const data = {};
+        fields.forEach(f => {
+            let val = document.getElementById('f_' + f) ? document.getElementById('f_' + f).value : "";
+            data[f] = val ? val : "-";
+        });
+
+        // Formatting
+        const fullName = `${document.getElementById('f_title').value} ${document.getElementById('f_name').value}`;
+        const formattedDob = formatDate(document.getElementById('f_dob').value);
+        let timeFormatted = "-";
+        if(document.getElementById('f_time').value) {
+            timeFormatted = "(" + new Date('1970-01-01T' + document.getElementById('f_time').value).toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', hour12: true}) + ")";
+        }
+
+        // Apply data to BOTH templates
+        document.querySelectorAll('.biodata-template').forEach(template => {
+            template.querySelector('.d_name').innerText = fullName;
+            template.querySelector('.d_dob').innerText = formattedDob;
+            template.querySelector('.d_time').innerText = timeFormatted;
+            template.querySelector('.d_birthplace').innerText = data.birthplace;
+            template.querySelector('.d_varna').innerText = data.varna;
+            template.querySelector('.d_height').innerText = data.height;
+            template.querySelector('.d_edu').innerText = data.edu;
+            template.querySelector('.d_job').innerText = data.job;
+            template.querySelector('.d_expect').innerText = data.expect;
+            template.querySelector('.d_father').innerText = data.father;
+            template.querySelector('.d_fatherjob').innerText = data.fatherjob;
+            template.querySelector('.d_farm').innerText = data.farm;
+            template.querySelector('.d_bro').innerText = data.bro;
+            template.querySelector('.d_sis').innerText = data.sis;
+            template.querySelector('.d_mama').innerText = data.mama;
+            template.querySelector('.d_address').innerText = data.address;
+            template.querySelector('.d_mobile').innerText = data.mobile;
+            template.querySelector('.d_contactp').innerText = data.contactp === "-" ? "स्वतः" : data.contactp;
+            template.querySelector('.d_photo').src = photoDataURL;
+        });
+
+        document.getElementById('biodataForm').style.display = 'none';
+        document.getElementById('successBox').style.display = 'block';
+    }
+
+    // Select Design Template
+    function selectTemplate(templateId) {
+        document.querySelectorAll('.biodata-template').forEach(t => t.classList.remove('active'));
+        activeTemplate = templateId;
+        document.getElementById(templateId).classList.add('active');
+        
+        let designName = templateId === 'templateTraditional' ? "पारंपरिक डिझाईन" : "आधुनिक डिझाईन";
+        document.getElementById('selectedDesignText').innerText = `तुम्ही '${designName}' निवडले आहे.`;
+        document.getElementById('downloadOptions').style.display = 'block';
+    }
+
+    // Back to Edit
+    function editForm() {
+        document.getElementById('successBox').style.display = 'none';
+        document.getElementById('downloadOptions').style.display = 'none';
+        document.getElementById('biodataForm').style.display = 'block';
+        document.querySelectorAll('.biodata-template').forEach(t => t.classList.remove('active'));
+    }
+
+    // Helper: Temporarily move print area on screen for Canvas capture
+    async function captureCanvas() {
+        const element = document.getElementById(activeTemplate);
+        
+        // temporarily display block for html2canvas to render properly
+        const originalLeft = element.style.left;
+        element.style.left = "0px";
+        element.style.zIndex = "-1000";
+
+        const canvas = await html2canvas(element, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+        
+        // Restore styling
+        element.style.left = originalLeft;
+        
+        return canvas;
+    }
+
+    // Download Image
+    async function downloadImage() {
+        const canvas = await captureCanvas();
+        const link = document.createElement('a');
+        link.download = document.getElementById('f_name').value + "_Biodata.jpg";
+        link.href = canvas.toDataURL('image/jpeg', 0.9);
+        link.click();
+    }
+
+    // Download PDF
+    async function downloadPDF() {
+        const canvas = await captureCanvas();
+        const imgData = canvas.toDataURL('image/jpeg', 0.9);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+        
+        pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+        pdf.save(document.getElementById('f_name').value + "_Biodata.pdf");
+    }
+</script>
+
+</body>
+</html>
